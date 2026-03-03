@@ -18,7 +18,7 @@ class AdminScreen:
         title_label = ctk.CTkLabel(
             self.frame,
             text="⚙️ Админ-панель",
-            font=("Arial", 24, "bold")
+            font=("Arial", 28, "bold")  # Увеличено с 24 до 28
         )
         title_label.pack(anchor="w", pady=(0, 20))
 
@@ -35,7 +35,7 @@ class AdminScreen:
         stats_label = ctk.CTkLabel(
             self.frame,
             text="Статистика системы:",
-            font=("Arial", 18, "bold")
+            font=("Arial", 22, "bold")  # Увеличено с 18 до 22
         )
         stats_label.pack(anchor="w", pady=(20, 10))
 
@@ -56,10 +56,19 @@ class AdminScreen:
             stat_frame = ctk.CTkFrame(stats_frame, fg_color="transparent")
             stat_frame.grid(row=i // 3, column=i % 3, padx=20, pady=20, sticky="nsew")
 
-            value_label = ctk.CTkLabel(stat_frame, text=str(value), font=("Arial", 24, "bold"))
+            value_label = ctk.CTkLabel(
+                stat_frame, 
+                text=str(value), 
+                font=("Arial", 28, "bold")  # Увеличено с 24 до 28
+            )
             value_label.pack()
 
-            label_label = ctk.CTkLabel(stat_frame, text=label, font=("Arial", 12), text_color="gray")
+            label_label = ctk.CTkLabel(
+                stat_frame, 
+                text=label, 
+                font=("Arial", 14),  # Увеличено с 12 до 14
+                text_color="gray"
+            )
             label_label.pack()
 
     def create_content_management(self):
@@ -67,7 +76,7 @@ class AdminScreen:
         manage_label = ctk.CTkLabel(
             self.frame,
             text="Управление контентом:",
-            font=("Arial", 18, "bold")
+            font=("Arial", 22, "bold")  # Увеличено с 18 до 22
         )
         manage_label.pack(anchor="w", pady=(30, 10))
 
@@ -89,6 +98,7 @@ class AdminScreen:
                 text=text,
                 command=command,
                 height=50,
+                font=("Arial", 16, "bold"),  # Добавлен шрифт для кнопок
                 fg_color=self.colors['primary'],
                 hover_color=self.colors['secondary']
             )
